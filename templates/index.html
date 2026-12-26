@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Churn Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Churn Intelligence</h1>
+        <p>AI-Powered Customer Retention System</p>
+    </header>
+
+    <main class="dashboard">
+
+        <section class="input-panel">
+
+            <h2>Customer Information</h2>
+
+            <form id="churn-form">
+
+                <h3>Personal Details</h3>
+
+                <label>Gender
+                    <select name="gender">
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </label>
+
+                <label>Senior Citizen
+                    <select name="SeniorCitizen">
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </label>
+
+                <label>Partner
+                    <select name="Partner">
+                        <option>No</option>
+                        <option>Yes</option>
+                    </select>
+                </label>
+
+                <label>Dependents
+                    <select name="Dependents">
+                        <option>No</option>
+                        <option>Yes</option>
+                    </select>
+                </label>
+
+                <h3>Account Information</h3>
+
+                <label>Tenure (Months)
+                    <input type="number" name="tenure"
+                           min="0" max="72" value="12" required>
+                </label>
+
+                <label>Monthly Charges
+                    <input type="number" name="MonthlyCharges"
+                           min="0" step="0.01" value="70" required>
+                </label>
+
+                <label>Total Charges
+                    <input type="number" name="TotalCharges"
+                           min="0" step="0.01" value="840" required>
+                </label>
+
+                <label>Contract
+                    <select name="Contract">
+                        <option>Month-to-month</option>
+                        <option>One year</option>
+                        <option>Two year</option>
+                    </select>
+                </label>
+
+                <label>Paperless Billing
+                    <select name="PaperlessBilling">
+                        <option>Yes</option>
+                        <option>No</option>
+                    </select>
+                </label>
+
+                <label>Payment Method
+                    <select name="PaymentMethod">
+                        <option>Electronic check</option>
+                        <option>Mailed check</option>
+                        <option>Bank transfer (automatic)</option>
+                        <option>Credit card (automatic)</option>
+                    </select>
+                </label>
+
+                <h3>Service Information</h3>
+
+                <label>Phone Service
+                    <select name="PhoneService">
+                        <option>Yes</option>
+                        <option>No</option>
+                    </select>
+                </label>
+
+                <label>Multiple Lines
+                    <select name="MultipleLines">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No phone service</option>
+                    </select>
+                </label>
+
+                <label>Internet Service
+                    <select name="InternetService">
+                        <option>Fiber optic</option>
+                        <option>DSL</option>
+                        <option>No</option>
+                    </select>
+                </label>
+
+                <label>Online Security
+                    <select name="OnlineSecurity">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </label>
+
+                <label>Online Backup
+                    <select name="OnlineBackup">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </label>
+
+                <label>Device Protection
+                    <select name="DeviceProtection">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </label>
+
+                <label>Tech Support
+                    <select name="TechSupport">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </label>
+
+                <label>Streaming TV
+                    <select name="StreamingTV">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </label>
+
+                <label>Streaming Movies
+                    <select name="StreamingMovies">
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>No internet service</option>
+                    </select>
+                </label>
+
+                <button type="submit">
+                    Predict Customer Churn
+                </button>
+
+                <button type="reset">
+                    Reset
+                </button>
+
+            </form>
+
+        </section>
+
+        <section class="result-panel">
+
+            <h2>Prediction Analysis</h2>
+
+            <div class="probability-circle">
+                <h1 id="probability">--%</h1>
+                <p>Churn Probability</p>
+            </div>
+
+            <h2 id="prediction">Awaiting Prediction</h2>
+
+            <p id="risk-message">
+                Enter customer details to generate a prediction.
+            </p>
+
+            <h3>Model Information</h3>
+
+            <p>Algorithm: Tuned Logistic Regression</p>
+            <p>Decision Threshold: 0.55</p>
+            <p>Test Accuracy: 75.51%</p>
+            <p>Test Recall: 75.40%</p>
+            <p>Test F1 Score: 62.05%</p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Customer Churn Prediction | Machine Learning Project</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,291 @@
+/* Global settings */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0b1120;
+    --panel: #151e30;
+    --border: #293548;
+    --primary: #38bdf8;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --success: #22c55e;
+    --danger: #ef4444;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont,
+                 "Segoe UI", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* Header */
+
+header {
+    padding: 35px 5%;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(120deg, #111827, #172554);
+}
+
+header h1 {
+    font-size: 32px;
+    color: var(--primary);
+    letter-spacing: -1px;
+}
+
+header p {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Dashboard layout */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 25px;
+    max-width: 1500px;
+    margin: auto;
+    padding: 30px;
+    align-items: start;
+}
+
+/* Dashboard panels */
+
+.input-panel,
+.result-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.input-panel h2,
+.result-panel h2 {
+    font-size: 22px;
+    margin-bottom: 24px;
+}
+
+/* Form layout */
+
+form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+form h3 {
+    grid-column: 1 / -1;
+    color: var(--primary);
+    font-size: 15px;
+    margin-top: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Input fields */
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    color-scheme: dark;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+/* Buttons */
+
+button {
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+    margin-top: 12px;
+}
+
+button[type="submit"] {
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+    color: white;
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(37, 99, 235, 0.3);
+}
+
+button[type="reset"] {
+    background: #263347;
+    color: var(--text);
+}
+
+button[type="reset"]:hover {
+    background: #334155;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Prediction panel */
+
+.result-panel {
+    position: sticky;
+    top: 25px;
+    text-align: center;
+}
+
+/* Probability indicator */
+
+.probability-circle {
+    --progress: 0%;
+    --risk-color: #38bdf8;
+
+    width: 210px;
+    height: 210px;
+    margin: 35px auto;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        var(--risk-color) var(--progress),
+        #293548 0
+    );
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.probability-circle::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    background: var(--panel);
+    border-radius: 50%;
+}
+
+.probability-circle h1 {
+    position: relative;
+    font-size: 44px;
+}
+
+.probability-circle p {
+    position: relative;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Prediction result */
+
+#prediction {
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+#risk-message {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.high-risk {
+    color: var(--danger);
+}
+
+.low-risk {
+    color: var(--success);
+}
+
+/* Model information */
+
+.result-panel h3 {
+    text-align: left;
+    color: var(--primary);
+    font-size: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    margin-bottom: 15px;
+}
+
+.result-panel > p:not(#risk-message) {
+    text-align: left;
+    background: var(--background);
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 7px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+}
+
+/* Responsive design */
+
+@media (max-width: 900px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .result-panel {
+        position: static;
+    }
+}
+
+@media (max-width: 500px) {
+    form {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .input-panel,
+    .result-panel {
+        padding: 18px;
+    }
+}
